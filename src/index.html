@@ -6,6 +6,20 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/primeicons@7.0.0/primeicons.css">
+  <script>
+    // Применяем тёмную тему синхронно до загрузки Angular, чтобы избежать мигания
+    (function() {
+      try {
+        const saved = localStorage.getItem('isDarkMode');
+        if (saved === 'true') {
+          document.documentElement.classList.add('app-dark');
+        }
+      } catch (e) {
+        console.error('Ошибка при применении темы:', e);
+      }
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>

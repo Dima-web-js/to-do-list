@@ -1,0 +1,60 @@
+/* You can add global styles to this file, and also import other style files */
+
+@use "tailwindcss";
+
+// /* PrimeIcons */
+// @import "primeicons/primeicons.css";
+
+body {
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+// Стили для тёмной темы
+body.dark-mode {
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+}
+
+body.dark-mode .task-list-container {
+  color: #e0e0e0;
+}
+
+body.dark-mode .task-header h1 {
+  color: #e0e0e0;
+}
+
+body.dark-mode .task-stats {
+  color: #b0b0b0;
+}
+
+body.dark-mode .theme-toggle-label {
+  color: #e0e0e0;
+}
+
+
+
+
+.p-dialog {
+  min-width: 30rem;
+}
+
+// Стили для таблицы
+// Hover для светлого режима
+.table-row:hover:not(.completed-task) {
+  background-color: #f3f4f6;
+}
+
+// Hover для тёмного режима - можно настроить цвет (вынес сюда, т.к. в дочке без :host не работал)
+html.app-dark .table-row:hover:not(.completed-task) {
+  background-color: #000000 !important;
+}
+
+
+@media (max-width: 520px) {
+  .p-dialog {
+    min-width: 100%;
+  }
+}
+
