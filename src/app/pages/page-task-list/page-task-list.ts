@@ -15,10 +15,11 @@ import { FormsModule } from '@angular/forms';
 import { CheckboxModule } from 'primeng/checkbox';
 import { TooltipModule } from 'primeng/tooltip';
 import { TaskService, Task } from '../../shared/services/task.service';
-import { ModalAddTask, TaskFormData } from '../../shared/components/modal-add-task/modal-add-task';
+import { TaskFormData } from '../../shared/components/modal-add-task/modal-add-task';
 import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { ThemeService } from '../../shared/services/theme.service';
 import { ModalCard } from '../../shared/components/modal-card/modal-card';
+import { ModalAddTask } from '../../shared/components/modal-add-task/modal-add-task';
 
 
 @Component({
@@ -39,12 +40,18 @@ import { ModalCard } from '../../shared/components/modal-card/modal-card';
     RouterLink,
     ToggleSwitchModule,
     ModalCard
+    
   ],
   templateUrl: './page-task-list.html',
   styleUrl: './page-task-list.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PageTaskList {
+  
+  showAddModal = signal(false);
+  showDetailsModal = signal(false);
+  
+
   isDarkMode = computed(() => this.themeService.isDarkMode());
 
   private readonly themeService = inject(ThemeService);
@@ -89,6 +96,7 @@ export class PageTaskList {
   loading = signal(false);
   searchValue = signal<string>('');
 
+
   onToggleTheme(value: boolean): void {
     this.themeService.setDarkMode(value);
   }
@@ -132,9 +140,14 @@ export class PageTaskList {
     });
   }
 
+  // openAddTaskModal(): void {
+  //   this.modal()?.showDialog();
+  // }
   openAddTaskModal(): void {
-    this.modal()?.showDialog();
+    this.showAddModal.set(true);
+    queueMicrotask(() => this.modal()?.showDialog());
   }
+
 
   getPriorityOfTask(priority: string): 'success' | 'warn' | 'danger' {
     switch (priority) {
@@ -168,8 +181,13 @@ export class PageTaskList {
   // task уже доступен в контексте шаблона — проще передать его напрямую (нужен он для работы PrimeNG,
   // где каждая строка таблицы принимает объект task).
 
+  // onTaskRowClick(task: Task): void {
+  //   this.selectedTask.set(task);
+  //   this.taskDetailModal()?.showDialog();
+  // }
   onTaskRowClick(task: Task): void {
     this.selectedTask.set(task);
-    this.taskDetailModal()?.showDialog();
+    this.showDetailsModal.set(true);
+    queueMicrotask(() => this.taskDetailModal()?.showDialog());
   }
 }
